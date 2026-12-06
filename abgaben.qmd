@@ -101,9 +101,11 @@ Bestehensregel und Kursliste: [Vorprüfungsleistung](vorpruefung.qmd).
 ::: {.uebung #zwischen}
 ### 5 · Zwischenpräsentation
 
-[Team · 10 % · Di 08.12.2026, 08:15–09:45 Uhr, mit Zoi]{.uebung-meta}
+[Team · 10 % · Di 08.12.2026, 08:15–09:45 Uhr, online mit Zoi]{.uebung-meta}
 
-**Ort:** regulärer Projekttermin in Raum I008. Zoi ist per Video zugeschaltet. Pro Team ca. 10 Minuten, danach Feedback von Zoi.
+**Ort:** online per Google Meet, den Link erhalten Sie über Moodle. Sarah Engler von Zoi ist dabei.
+
+**Ablauf:** Je Team 8 Minuten Vortrag, danach 5 Minuten Rückmeldung von Zoi. Die Gruppen präsentieren der Reihe nach ab 08:20 Uhr: Gruppe 1 um 08:20, Gruppe 2 um 08:33, Gruppe 3 um 08:46, Gruppe 4 um 08:59, Gruppe 5 um 09:12, Gruppe 6 um 09:25 Uhr. Teilen Sie Ihren Bildschirm selbst und testen Sie die Freigabe vorher.
 
 **Worum es geht:** Zoi sieht den Stand und gibt Rückmeldung, bevor der Ausbau beginnt.
 
