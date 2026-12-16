@@ -11,6 +11,11 @@ Mit ``--index`` entstehen PDFs nur für die Decks, die auf diesen Seiten verlink
 sind, und neben jeden Deck-Link kommt ein Link „PDF“ (class ``deck-pdf``, bei
 Buttons zusätzlich deren Klassen).
 
+Unveränderte Decks werden nicht neu gedruckt: Das Skript merkt sich je Deck einen
+Fingerabdruck (Deck-HTML, eingebundene lokale CSS- und JS-Dateien, dieses Skript)
+und legt die PDF in ``.deck-pdf-cache/`` im Repo ab (gehört in ``.gitignore``).
+``--neu`` druckt alle Decks neu.
+
 Braucht ``playwright`` und ``pypdf``, lokal etwa:
     uv run --no-project --with playwright --with pypdf python scripts/deck_pdf.py ...
 Ohne passendes Playwright-Chromium nimmt das Skript das installierte Google Chrome.
@@ -18,8 +23,10 @@ Ohne passendes Playwright-Chromium nimmt das Skript das installierte Google Chro
 
 from pathlib import Path
 import argparse
+import hashlib
 import io
 import re
+import shutil
 
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
@@ -32,6 +39,30 @@ HIDE = """
 """
 LINK = re.compile(r'<a\b[^>]*\bhref="([^"#?:]+)\.html"[^>]*>.*?</a>', re.S)
 CLASS = re.compile(r'\bclass="([^"]*)"')
+ASSET = re.compile(r'(?:src|href)="([^"#?:]+\.(?:css|js))"')
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / ".deck-pdf-cache"
+
+
+def fingerprint(html: Path) -> str:
+    """Prüfsumme über Deck, lokal eingebundene CSS/JS-Dateien und dieses Skript."""
+    h = hashlib.sha256(Path(__file__).read_bytes())
+    data = html.read_bytes()
+    h.update(data)
+    for ref in sorted(set(ASSET.findall(data.decode("utf-8", errors="ignore")))):
+        asset = (html.parent / ref).resolve()
+        if asset.is_file():
+            h.update(ref.encode())
+            h.update(asset.read_bytes())
+    return h.hexdigest()[:16]
+
+
+def cache_key(html: Path) -> str:
+    try:
+        rel = html.relative_to(ROOT)
+    except ValueError:
+        rel = Path(html.name)
+    return "__".join(rel.with_suffix("").parts)
 
 
 def is_deck(html: Path) -> bool:
@@ -88,20 +119,36 @@ def main() -> None:
     parser.add_argument("decks", nargs="*", type=Path)
     parser.add_argument("--index", type=Path, action="append", default=[],
                         help="Seite mit Deck-Links (mehrfach möglich): PDFs nur für dort verlinkte Decks")
+    parser.add_argument("--neu", action="store_true", help="alle Decks neu drucken, Cache nicht nutzen")
     args = parser.parse_args()
     decks = [d.resolve() for d in args.decks]
     for index in args.index:
         link_index(index, decks)
     if not decks:
         raise SystemExit("Keine Decks gefunden.")
+    CACHE.mkdir(exist_ok=True)
+    todo = []
+    for html in decks:
+        key = cache_key(html)
+        cached = CACHE / f"{key}.{fingerprint(html)}.pdf"
+        if cached.is_file() and not args.neu:
+            shutil.copyfile(cached, html.with_suffix(".pdf"))
+            print(f"PDF unverändert: {html.with_suffix('.pdf')}")
+        else:
+            todo.append((html, key, cached))
+    if not todo:
+        return
     with sync_playwright() as pw:
         try:
             browser = pw.chromium.launch()
         except Exception:
             browser = pw.chromium.launch(channel="chrome")
         page = browser.new_page(viewport={"width": W, "height": H})
-        for html in decks:
+        for html, key, cached in todo:
             target = deck_pdf(page, html)
+            for old in CACHE.glob(f"{key}.*.pdf"):
+                old.unlink()
+            shutil.copyfile(target, cached)
             print(f"PDF: {target} ({len(PdfReader(target).pages)} Seiten)")
         browser.close()
 

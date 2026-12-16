@@ -28,3 +28,4 @@ output/playwright/
 .claude/settings.local.json
 
 /.quarto/
+.deck-pdf-cache/
