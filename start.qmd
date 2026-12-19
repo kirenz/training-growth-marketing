@@ -38,9 +38,9 @@ Wer das nicht möchte, arbeitet den ganzen Kurs über mit dem kostenlosen Zugang
 
 ## n8n ab Montag {#n8n}
 
-Der Zugang zur Kursumgebung und die eingerichtete Modellverbindung werden durch die Lehrperson bereitgestellt. Ein Browser-Chatkonto stellt nicht automatisch eine API-Verbindung für n8n bereit: Die Gemini-App und die [Gemini-API](https://ai.google.dev/gemini-api/docs/pricing) sind getrennte Zugänge mit eigenen Konten und eigenen Kontingenten. In n8n wird deshalb die vorbereitete Verbindung ausgewählt, nicht das eigene Gemini-Konto.
+Der Zugang zur Kursumgebung wird durch die Lehrperson bereitgestellt. Ein Browser-Chatkonto stellt nicht automatisch eine API-Verbindung für n8n bereit: Die Gemini-App und die [Gemini-API](https://ai.google.dev/gemini-api/docs/pricing) sind getrennte Zugänge mit eigenen Kontingenten. Für n8n trägt jede Gruppe einen API-Schlüssel in die vorhandene Verbindung „Gemini (Gruppe N)“ ein, siehe [n8n-Workflows](werkzeuge/workflows.qmd).
 
-Die [Referenzworkflows](materialien.qmd#workflows) enthalten keine Zugangsdaten. Nach dem Import muss die vorbereitete Verbindung ausgewählt und das freigegebene Modell eingestellt werden. Ein vollständiger Lauf mit den Kurszugängen ist der Zugangstest.
+Die [Referenzworkflows](materialien.qmd#workflows) enthalten keine Zugangsdaten. Nach dem Import wird im Knoten Kursmodell die Verbindung der Gruppe ausgewählt. Ein vollständiger Lauf mit den Kurszugängen ist der Zugangstest.
 
 Falls die Modellverbindung ausfällt, können Trigger, Kontaktfelder und feste Regeln weitergebaut werden. Modellantworten lassen sich übergangsweise im Chat prüfen. Dieser Ersatzweg wird als manuelle Simulation dokumentiert. Der echte Modellschritt in n8n wird nachgeholt.
 

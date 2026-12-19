@@ -23,7 +23,11 @@ Die Dateien `daten/kontakte-webinar.csv`, `daten/testfaelle-transfer.csv` und `f
 
 ## Modellverbindung
 
-Der Knoten **Kursmodell** ist ein *Google Gemini Chat Model*. Er benötigt eine Credential vom Typ „Google Gemini (PaLM) API“, die von der Lehrperson bereitgestellt wird. Voreingestellt ist `models/gemini-3.1-flash-lite`; jedes andere Modell, das auf dem verwendeten Schlüssel verfügbar ist, kann eingetragen werden. Das eigene Gemini-Konto aus dem Browser wird hier nicht eingetragen: Die Gemini-App und die Gemini-API sind getrennte Zugänge mit eigenen Kontingenten.
+Der Knoten **Kursmodell** ist ein *Google Gemini Chat Model*. Er nutzt die Credential „Gemini (Gruppe N)“ vom Typ „Google Gemini (PaLM) API“. Voreingestellt ist `models/gemini-3.1-flash-lite`; jedes andere Modell, das auf dem verwendeten Schlüssel verfügbar ist, kann eingetragen werden.
+
+Den API-Schlüssel legt die Gruppe selbst an: In Google AI Studio (https://aistudio.google.com/apikey) mit einem Google-Konto anmelden und mit „Create API key“ einen Schlüssel erzeugen. In n8n unter **Credentials** die Verbindung „Gemini (Gruppe N)“ öffnen, im Feld **API Key** den Schlüssel eintragen und speichern. Die Verbindung nutzen alle in der Gruppe; die Gruppe legt fest, wessen Schlüssel eingetragen wird. Im kostenlosen Kontingent gelten die Tageslimits von Google.
+
+Ohne eigenen Schlüssel steht das Sprachmodell der HdM bereit: am Kursmodell den Knoten **OpenAI Chat Model** mit der Verbindung „GPU (Gruppe N)“ verwenden und bei Model unter **By ID** `qwen3.8-27b` eintragen. Es läuft im Hochschulnetz, kostet nichts und hat kein Tageslimit.
 
 ## Stand und Prüfgrenze
 

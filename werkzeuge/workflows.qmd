@@ -66,7 +66,11 @@ Die beiden Knoten verbinden und ausführen. Die Ausgabe muss genau diesen Kontak
 
 Eine **Basic LLM Chain** hinzufügen und „Bedarf und Entwurf“ nennen. Den Prompt selbst definieren (Define below) und den vollständigen [vorbereiteten n8n-Prompt](https://docs.google.com/document/d/1duTCf9tVaspLswnrjjesW6we4CtV7Nv0vefCDKm2oOY/edit) in das Feld einsetzen. Er enthält das Fallpaket und die variablen Kontaktfelder. Das führende `=` kennzeichnet im Export einen Ausdruck; in der Oberfläche den Expression-Modus verwenden und die Vorschau prüfen.
 
-Unter Chat Model den **Google Gemini Chat Model**-Knoten verbinden, „Kursmodell“ nennen und die vorbereitete Verbindung auswählen. Das Kursmodell wird von der Lehrperson festgelegt; die Referenz enthält gemini-3.1-flash-lite als austauschbare Voreinstellung. Das persönliche Gemini-Konto wird hier nicht eingegeben.
+Unter Chat Model den **Google Gemini Chat Model**-Knoten verbinden, „Kursmodell“ nennen und die Verbindung „Gemini (Gruppe N)“ auswählen. Die Referenz enthält gemini-3.1-flash-lite als austauschbare Voreinstellung.
+
+Den API-Schlüssel legt die Gruppe selbst an: In [Google AI Studio](https://aistudio.google.com/apikey) mit einem Google-Konto anmelden und mit „Create API key“ einen Schlüssel erzeugen. In n8n unter **Credentials** die Verbindung „Gemini (Gruppe N)“ öffnen, im Feld **API Key** den Schlüssel eintragen und speichern. Die Verbindung nutzen alle in der Gruppe; die Gruppe legt fest, wessen Schlüssel eingetragen wird. Im kostenlosen Kontingent gelten die Tageslimits von Google.
+
+Ohne eigenen Schlüssel steht das Sprachmodell der HdM bereit: am Kursmodell den Knoten **OpenAI Chat Model** mit der Verbindung „GPU (Gruppe N)“ verwenden und bei Model unter **By ID** `qwen3.8-27b` eintragen. Es läuft im Hochschulnetz, kostet nichts und hat kein Tageslimit.
 
 Die Platzhalter wie `{{ $json.anliegen }}` greifen auf das Feld des aktuellen Eingabeelements zu. Sie sind Feldzuordnungen, keine Programmieraufgabe. In der Vorschau muss das tatsächliche Anliegen erscheinen. Den Workflow manuell ausführen und die Antwort lesen.
 
@@ -109,7 +113,8 @@ Die Lehrperson führt K-02 und K-03 getrennt aus. Das Modell soll anhand des Anl
 
 | Beobachtung | Nächster Prüfschritt |
 |---|---|
-| Verbindung fehlt | Vorbereitete Credential im Kursmodell auswählen; keine Schlüssel im Prompt verwenden |
+| Verbindung fehlt | „Gemini (Gruppe N)“ im Kursmodell auswählen; keine Schlüssel im Prompt verwenden |
+| Fehler „API key not valid“ oder 403 | In „Gemini (Gruppe N)“ einen gültigen eigenen Schlüssel eintragen |
 | Kontingent oder Modell nicht verfügbar | Lehrperson informieren, Fehlermeldung ohne Geheimnisse dokumentieren |
 | Leeres Anliegen im Prompt | Schreibweise und Feldzuordnung im Kontakt-Knoten prüfen |
 | Falsche Kontakt-ID | Alle Felder des Falls und die Zuordnung im letzten Knoten prüfen |
