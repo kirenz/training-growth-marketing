@@ -126,14 +126,18 @@
     {
       "id": "93fb2ddc-4d9b-5216-9454-7728a689d848",
       "name": "Kursmodell",
-      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
-      "typeVersion": 1.1,
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
       "position": [
         500,
         260
       ],
       "parameters": {
-        "modelName": "models/gemini-3.1-flash-lite",
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "qwen3.8-27b"
+        },
         "options": {
           "temperature": 0.2
         }
