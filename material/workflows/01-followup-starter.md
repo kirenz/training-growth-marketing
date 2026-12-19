@@ -4,7 +4,7 @@ Fünf Knoten. Ein Kontakt pro manuellem Lauf, ein KI-Aufruf, Textausgabe. Kontak
 
 ## Import und Verbindung
 
-JSON in einen neuen eigenen n8n-Workflow importieren. Der Export ist inaktiv und enthält keine Zugangsdaten. Der Knoten Kursmodell ist ein OpenAI Chat Model mit dem Sprachmodell der HdM. Dort die Verbindung „GPU (Gruppe N)“ Ihrer Gruppe auswählen, das Modell `qwen3.8-27b` (By ID) ist voreingestellt. Wer mit einem eigenen Gemini-Schlüssel arbeitet, schließt stattdessen einen Google Gemini Chat Model an denselben KI-Eingang an; danach erneut testen.
+JSON in einen neuen eigenen n8n-Workflow importieren. Der Export ist inaktiv und enthält keine Zugangsdaten. Im Knoten Kursmodell die von der Lehrperson bereitgestellte Gemini-Verbindung und das freigegebene Modell auswählen. Voreinstellung ist gemini-3.1-flash-lite, keine Zusage über das Kontingent des Kurskontos. Alternativ einen freigegebenen Chat-Model-Knoten mit demselben KI-Eingang verbinden; danach erneut testen.
 
 ## Eingabe und Ergebnis
 
