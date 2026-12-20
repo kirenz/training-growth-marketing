@@ -444,7 +444,9 @@ ul.task-list li input[type="checkbox"] {
 <section id="modellschritt" class="level3">
 <h3 class="anchored" data-anchor-id="modellschritt">2. Modellschritt</h3>
 <p>Eine <strong>Basic LLM Chain</strong> hinzufügen und „Bedarf und Entwurf“ nennen. Den Prompt selbst definieren (Define below) und den vollständigen <a href="https://docs.google.com/document/d/1duTCf9tVaspLswnrjjesW6we4CtV7Nv0vefCDKm2oOY/edit">vorbereiteten n8n-Prompt</a> in das Feld einsetzen. Er enthält das Fallpaket und die variablen Kontaktfelder. Das führende <code>=</code> kennzeichnet im Export einen Ausdruck; in der Oberfläche den Expression-Modus verwenden und die Vorschau prüfen.</p>
-<p>Unter Chat Model den <strong>Google Gemini Chat Model</strong>-Knoten verbinden, „Kursmodell“ nennen und die vorbereitete Verbindung auswählen. Das Kursmodell wird von der Lehrperson festgelegt; die Referenz enthält gemini-3.1-flash-lite als austauschbare Voreinstellung. Das persönliche Gemini-Konto wird hier nicht eingegeben.</p>
+<p>Unter Chat Model den <strong>Google Gemini Chat Model</strong>-Knoten verbinden, „Kursmodell“ nennen und die Verbindung „Gemini (Gruppe N)“ auswählen. Die Referenz enthält gemini-3.1-flash-lite als austauschbare Voreinstellung.</p>
+<p>Den API-Schlüssel legt die Gruppe selbst an: In <a href="https://aistudio.google.com/apikey">Google AI Studio</a> mit einem Google-Konto anmelden und mit „Create API key“ einen Schlüssel erzeugen. In n8n unter <strong>Credentials</strong> die Verbindung „Gemini (Gruppe N)“ öffnen, im Feld <strong>API Key</strong> den Schlüssel eintragen und speichern. Die Verbindung nutzen alle in der Gruppe; die Gruppe legt fest, wessen Schlüssel eingetragen wird. Im kostenlosen Kontingent gelten die Tageslimits von Google.</p>
+<p>Ohne eigenen Schlüssel steht das Sprachmodell der HdM bereit: am Kursmodell den Knoten <strong>OpenAI Chat Model</strong> mit der Verbindung „GPU (Gruppe N)“ verwenden und bei Model unter <strong>By ID</strong> <code>qwen3.8-27b</code> eintragen. Es läuft im Hochschulnetz, kostet nichts und hat kein Tageslimit.</p>
 <p>Die Platzhalter wie <code>{ $json.anliegen }</code> greifen auf das Feld des aktuellen Eingabeelements zu. Sie sind Feldzuordnungen, keine Programmieraufgabe. In der Vorschau muss das tatsächliche Anliegen erscheinen. Den Workflow manuell ausführen und die Antwort lesen.</p>
 </section>
 <section id="ergebnis-zur-prüfung" class="level3">
@@ -511,25 +513,29 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td>Verbindung fehlt</td>
-<td>Vorbereitete Credential im Kursmodell auswählen; keine Schlüssel im Prompt verwenden</td>
+<td>„Gemini (Gruppe N)“ im Kursmodell auswählen; keine Schlüssel im Prompt verwenden</td>
 </tr>
 <tr class="even">
+<td>Fehler „API key not valid“ oder 403</td>
+<td>In „Gemini (Gruppe N)“ einen gültigen eigenen Schlüssel eintragen</td>
+</tr>
+<tr class="odd">
 <td>Kontingent oder Modell nicht verfügbar</td>
 <td>Lehrperson informieren, Fehlermeldung ohne Geheimnisse dokumentieren</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Leeres Anliegen im Prompt</td>
 <td>Schreibweise und Feldzuordnung im Kontakt-Knoten prüfen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Falsche Kontakt-ID</td>
 <td>Alle Felder des Falls und die Zuordnung im letzten Knoten prüfen</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Parserfehler</td>
 <td>Tatsächliche Ausgabe ansehen; Schema nicht umgehen und Fehler nicht als Erfolg ablegen</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Formal korrekt, fachlich falsch</td>
 <td>Regel, Material und tatsächliches Anliegen anhand eines Testfalls vergleichen</td>
 </tr>
